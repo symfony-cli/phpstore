@@ -1,6 +1,6 @@
 module github.com/symfony-cli/phpstore
 
-go 1.17
+go 1.25
 
 require (
 	github.com/hashicorp/go-version v1.6.0
