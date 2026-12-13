@@ -142,11 +142,9 @@ func (v *Version) serverType() serverType {
 }
 
 func (v *Version) ForceFlavor(flavor string) {
-	if flavor == "" {
-		return
-	}
-
 	switch flavor {
+	case "":
+		v.typeOverride = noServerType
 	case FlavorCLI:
 		v.typeOverride = cliServer
 	case FlavorCGI:

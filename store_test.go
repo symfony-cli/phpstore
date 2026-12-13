@@ -279,4 +279,13 @@ func TestBestVersion(t *testing.T) {
 			t.Error("8.0-cgi requirement should not trigger a warning")
 		}
 	}
+
+	{
+		bestVersion, _, _, _ := store.bestVersion("8.0.25", "testing")
+		if bestVersion == nil {
+			t.Error("8.0.25 requirement should find a best version")
+		} else if bestVersion.serverType() != fpmServer {
+			t.Error("8.0.25 requirement should not keep the flavor forced by a previous lookup")
+		}
+	}
 }
