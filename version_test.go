@@ -48,6 +48,38 @@ func TestVersion_SupportsFlavor(t *testing.T) {
 		},
 		{
 			version: func() *Version {
+				v := NewVersion("8.2")
+				v.FPMPath = "/usr/bin/php-fpm8.2"
+				v.CGIPath = "/usr/bin/php-cgi8.2"
+				v.PHPPath = "/usr/bin/php-8.2"
+				return v
+			}(),
+			expectedFlavors: []string{FlavorFPM, FlavorCGI, FlavorCLI},
+		},
+		{
+			version: func() *Version {
+				v := NewVersion("8.2")
+				v.FPMPath = "/usr/bin/php-fpm8.2"
+				v.CGIPath = "/usr/bin/php-cgi8.2"
+				v.PHPPath = "/usr/bin/php-8.2"
+				v.ForceFlavor(FlavorCLI)
+				return v
+			}(),
+			expectedFlavors: []string{FlavorFPM, FlavorCGI, FlavorCLI},
+		},
+		{
+			version: func() *Version {
+				v := NewVersion("8.2")
+				v.FPMPath = "/usr/bin/php-fpm8.2"
+				v.CGIPath = "/usr/bin/php-cgi8.2"
+				v.PHPPath = "/usr/bin/php-8.2"
+				v.ForceFlavor(FlavorCGI)
+				return v
+			}(),
+			expectedFlavors: []string{FlavorFPM, FlavorCGI, FlavorCLI},
+		},
+		{
+			version: func() *Version {
 				v := NewVersion("8.3")
 				v.PHPPath = "/usr/bin/php-8.3"
 				return v

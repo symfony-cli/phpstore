@@ -142,11 +142,9 @@ func (v *Version) serverType() serverType {
 }
 
 func (v *Version) ForceFlavor(flavor string) {
-	if flavor == "" {
-		return
-	}
-
 	switch flavor {
+	case "":
+		v.typeOverride = noServerType
 	case FlavorCLI:
 		v.typeOverride = cliServer
 	case FlavorCGI:
@@ -161,21 +159,17 @@ func (v *Version) SupportsFlavor(flavor string) bool {
 		return true
 	}
 
-	serverFlavor := v.serverType()
-	if serverFlavor == frankenphpServer {
+	if v.FrankenPHP {
 		return flavor == FlavorFrankenPHP
 	}
 
-	// CLI flavor is always supported
-	if flavor == FlavorCLI {
+	switch flavor {
+	case FlavorCLI:
 		return true
-	}
-
-	switch serverFlavor {
-	case cgiServer:
-		return flavor == FlavorCGI
-	case fpmServer:
-		return flavor == FlavorFPM
+	case FlavorCGI:
+		return v.CGIPath != ""
+	case FlavorFPM:
+		return v.FPMPath != ""
 	}
 
 	return false
