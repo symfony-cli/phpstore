@@ -199,6 +199,19 @@ func TestBestVersion(t *testing.T) {
 		}
 	}
 
+	{
+		v := "8.0.25"
+		ver := NewVersion(v)
+		ver.PHPPath = filepath.Join("/foo", v, "bin", "php")
+		ver.FPMPath = filepath.Join("/foo", v, "bin", "php-fpm")
+		ver.CGIPath = filepath.Join("/foo", v, "bin", "php-cgi")
+		store.addVersion(ver)
+
+		if !store.IsVersionAvailable(v) {
+			t.Errorf("Version %s should be shown as available", v)
+		}
+	}
+
 	sort.Sort(store.versions)
 
 	{
@@ -251,6 +264,19 @@ func TestBestVersion(t *testing.T) {
 			t.Error("8.0-fpm requirement should find an FPM expectedFlavors")
 		} else if warning != "" {
 			t.Error("8.0-fpm requirement should not trigger a warning")
+		}
+	}
+
+	{
+		bestVersion, _, warning, _ := store.bestVersion("8.0-cgi", "testing")
+		if bestVersion == nil {
+			t.Error("8.0-cgi requirement should find a best version")
+		} else if bestVersion.Version != "8.0.25" {
+			t.Errorf("8.0-cgi requirement should find 8.0.25 as best version, got %s", bestVersion.Version)
+		} else if bestVersion.serverType() != cgiServer {
+			t.Error("8.0-cgi requirement should find a CGI server")
+		} else if warning != "" {
+			t.Error("8.0-cgi requirement should not trigger a warning")
 		}
 	}
 }

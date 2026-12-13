@@ -161,8 +161,7 @@ func (v *Version) SupportsFlavor(flavor string) bool {
 		return true
 	}
 
-	serverFlavor := v.serverType()
-	if serverFlavor == frankenphpServer {
+	if v.serverType() == frankenphpServer {
 		return flavor == FlavorFrankenPHP
 	}
 
@@ -171,11 +170,11 @@ func (v *Version) SupportsFlavor(flavor string) bool {
 		return true
 	}
 
-	switch serverFlavor {
-	case cgiServer:
-		return flavor == FlavorCGI
-	case fpmServer:
-		return flavor == FlavorFPM
+	switch flavor {
+	case FlavorCGI:
+		return v.CGIPath != ""
+	case FlavorFPM:
+		return v.FPMPath != ""
 	}
 
 	return false
