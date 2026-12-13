@@ -161,16 +161,13 @@ func (v *Version) SupportsFlavor(flavor string) bool {
 		return true
 	}
 
-	if v.serverType() == frankenphpServer {
+	if v.FrankenPHP {
 		return flavor == FlavorFrankenPHP
 	}
 
-	// CLI flavor is always supported
-	if flavor == FlavorCLI {
-		return true
-	}
-
 	switch flavor {
+	case FlavorCLI:
+		return true
 	case FlavorCGI:
 		return v.CGIPath != ""
 	case FlavorFPM:
